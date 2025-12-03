@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paws & Preferences - Discover Your Cat Type</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Screen -->
+        <div id="main-screen" class="screen active">
+            <header class="app-header">
+                <h1><i class="fas fa-paw"></i> Cat Tinder</h1>
+                <p class="subtitle">Swipe right for cats you like, left for cats you don't</p>
+            </header>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text" id="progress-text">0/15</div>
+            </div>
+            
+            <div class="card-container">
+                <div class="card" id="cat-card">
+                    <div class="card-content">
+                        <div class="image-container">
+                            <img id="cat-image" src="" alt="Cat photo" onerror="this.src='https://cataas.com/cat?width=400&height=400'">
+                            <div class="loading-spinner" id="loading-spinner">
+                                <i class="fas fa-paw fa-spin"></i>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn dislike-btn" id="dislike-btn">
+                                <i class="fas fa-times"></i> Dislike
+                            </button>
+                            <button class="btn like-btn" id="like-btn">
+                                <i class="fas fa-heart"></i> Like
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Swipe indicators -->
+                    <div class="swipe-indicator left">
+                        <i class="fas fa-times"></i> DISLIKE
+                    </div>
+                    <div class="swipe-indicator right">
+                        <i class="fas fa-heart"></i> LIKE
+                    </div>
+                </div>
+                
+                <div class="swipe-hint">
+                    <i class="fas fa-arrow-left"></i> Swipe or tap buttons <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <p><i class="fas fa-hand-point-up"></i> <strong>How it works:</strong></p>
+                <p>1. Swipe right <i class="fas fa-heart"></i> to like a cat</p>
+                <p>2. Swipe left <i class="fas fa-times"></i> to dislike a cat</p>
+                <p>3. See your results after 15 cats</p>
+            </div>
+        </div>
+        
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <header class="results-header">
+                <h1><i class="fas fa-chart-bar"></i> Your Cat Preferences</h1>
+                <button class="btn restart-btn" id="restart-btn">
+                    <i class="fas fa-redo"></i> Start Over
+                </button>
+            </header>
+            
+            <div class="results-summary">
+                <div class="results-card">
+                    <h2 id="results-title">Your Results</h2>
+                    <div class="stats">
+                        <div class="stat liked">
+                            <i class="fas fa-heart"></i>
+                            <span id="liked-count">0</span>
+                            <p>Cats Liked</p>
+                        </div>
+                        <div class="stat total">
+                            <i class="fas fa-cat"></i>
+                            <span id="total-count">15</span>
+                            <p>Total Cats</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="liked-cats-section">
+                    <h3><i class="fas fa-images"></i> Your Liked Cats</h3>
+                    <div class="liked-cats-grid" id="liked-cats-grid">
+                        <!-- Liked cats will be inserted here -->
+                    </div>
+                    <div class="empty-state" id="empty-state">
+                        <i class="fas fa-cat fa-3x"></i>
+                        <h3>No cats liked yet</h3>
+                        <p>Try swiping right on the next round!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Powered by <a href="https://cataas.com/" target="_blank">Cataas.com</a> | Made by Muhammad Ainul Hafiz</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
