@@ -1,2 +1,3 @@
-Please make sure to extract the folder first before opening the Cat Tinder.html
+Download as ZIP
+Please make sure to extract the zip file first before opening the Cat Tinder.html
 
